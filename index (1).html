@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ماسح بطاقات التبرع | قطرات أندلسية</title>
+<style>
+:root{--red:#B91F35;--red2:#E53945;--pink:#FCEBED;--gray:#F4F5F7;--ink:#252B36}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--gray);color:var(--ink);font-size:18px;line-height:1.7;min-height:100vh}
+header{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:1.25rem} header p{margin:2px 0 0;opacity:.92;font-size:.9rem}
+main{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 4px 18px #0001;margin-bottom:14px;text-align:center}
+#reader{width:100%;border-radius:16px;overflow:hidden;background:#111;min-height:260px}
+.btn{border:0;border-radius:14px;padding:14px 22px;font:inherit;font-weight:800;cursor:pointer;background:var(--red);color:#fff;width:100%;margin-top:12px}
+.btn.g{background:#fff;color:var(--red);border:2px solid var(--pink)}
+.msg{padding:12px 14px;border-radius:12px;margin-top:12px;font-weight:600;font-size:.95rem}
+.msg.err{background:var(--pink);color:var(--red)} .msg.ok{background:#E8F6EE;color:#14793C}
+input{width:100%;padding:12px;border:2px solid #e3e5ea;border-radius:12px;font:inherit;direction:ltr;text-align:left}
+small{color:#5a6270}
+</style>
+</head>
+<body>
+<header><h1>ماسح بطاقات التبرع</h1><p>قطرات أندلسية – الاستقبال</p></header>
+<main>
+  <div class="card" id="setup" hidden>
+    <b>اللصق مرة واحدة: رابط واجهة الاستقبال</b>
+    <p><small>الصق رابط التطبيق (ينتهي بـ /exec) ثم احفظ.</small></p>
+    <input id="appin" placeholder="https://script.google.com/.../exec">
+    <button class="btn" id="save">حفظ</button>
+    <div class="msg err" id="seterr" hidden></div>
+  </div>
+  <div class="card" id="scan" hidden>
+    <div id="reader"></div>
+    <button class="btn" id="cam">تشغيل الكاميرا</button>
+    <div class="msg" id="status" hidden></div>
+    <p><small>وجّه الكاميرا نحو رمز QR في بطاقة المتبرع، وسيفتح سجله في واجهة الاستقبال تلقائيًا.</small></p>
+    <button class="btn g" id="change">تغيير رابط الاستقبال</button>
+  </div>
+</main>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  let APP = '';
+  function clean(u) {
+    try { const x = new URL(String(u).trim()); if (x.protocol !== 'https:' || x.hostname !== 'script.google.com') return ''; return x.origin + x.pathname; } catch (e) { return ''; }
+  }
+  try { APP = clean(localStorage.getItem('qa_app_m')) || clean(new URLSearchParams(location.search).get('app')) || clean(localStorage.getItem('qa_app')); } catch (e) { /* */ }
+  if (APP) { try { localStorage.setItem('qa_app', APP); } catch (e) { /* */ } }
+  function tokenFrom(t) {
+    t = String(t || '').trim();
+    const m = t.match(/[?&]c=([a-f0-9]{32})(?:[&#]|$)/i);
+    if (m) return m[1].toLowerCase();
+    return /^[a-f0-9]{32}$/i.test(t) ? t.toLowerCase() : '';
+  }
+  function say(t, k) { const s = $('#status'); s.textContent = t; s.className = 'msg ' + (k || ''); s.hidden = false; }
+  function show() { $('#setup').hidden = !!APP; $('#scan').hidden = !APP; if (APP) start(); }
+  let sc = null, done = false;
+  async function start() {
+    if (sc || typeof Html5Qrcode === 'undefined') { if (typeof Html5Qrcode === 'undefined') say('تعذر تحميل مكتبة المسح. تأكد من الاتصال بالإنترنت وأعد تحميل الصفحة.', 'err'); return; }
+    try {
+      sc = new Html5Qrcode('reader');
+      await sc.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 240, height: 240 } }, txt => {
+        if (done) return;
+        const t = tokenFrom(txt);
+        if (!t) { say('هذا ليس رمز بطاقة تبرع صالحًا.', 'err'); return; }
+        done = true; if (navigator.vibrate) navigator.vibrate(60);
+        say('تم قراءة الرمز… جارٍ فتح: ' + APP.replace('https://', '').replace(/^(.{22}).*(.{16})$/, '$1…$2'), 'ok');
+        sc.stop().catch(() => {}).then(() => { location.href = APP + '?page=reception&c=' + t; });
+      }, () => {});
+      $('#cam').textContent = 'الكاميرا تعمل…'; $('#status').hidden = true;
+    } catch (e) {
+      sc = null;
+      say('تعذر تشغيل الكاميرا. اسمح للمتصفح باستخدام الكاميرا لهذه الصفحة ثم اضغط «تشغيل الكاميرا».', 'err');
+    }
+  }
+  $('#cam').onclick = () => { done = false; start(); };
+  $('#save').onclick = () => {
+    const u = clean($('#appin').value);
+    if (!u) { const e = $('#seterr'); e.textContent = 'الرابط يجب أن يبدأ بـ https://script.google.com/'; e.hidden = false; return; }
+    APP = u; try { localStorage.setItem('qa_app', u); localStorage.setItem('qa_app_m', u); } catch (e) { /* */ } show();
+  };
+  $('#change').onclick = () => { APP = ''; try { localStorage.removeItem('qa_app'); localStorage.removeItem('qa_app_m'); } catch (e) { /* */ } if (sc) { sc.stop().catch(() => {}); sc = null; } show(); };
+  show();
+})();
+</script>
+</body>
+</html>
