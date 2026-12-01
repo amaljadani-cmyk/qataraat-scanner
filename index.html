@@ -36,7 +36,10 @@ small{color:#5a6270}
     <button class="btn" id="cam">تشغيل الكاميرا</button>
     <div class="msg" id="status" hidden></div>
     <p><small>وجّه الكاميرا نحو رمز QR في بطاقة المتبرع، وسيفتح سجله في واجهة الاستقبال تلقائيًا.</small></p>
+    <button class="btn g" id="test">اختبار رابط الاستقبال (يفتح المنصة)</button>
     <button class="btn g" id="change">تغيير رابط الاستقبال</button>
+    <p><small>الرابط المحفوظ حاليًا:</small></p><input id="cur" readonly onclick="this.select()">
+    <p><small>آخر رابط فتحه الماسح:</small></p><input id="last" readonly onclick="this.select()">
   </div>
 </main>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -45,9 +48,13 @@ small{color:#5a6270}
   const $ = s => document.querySelector(s);
   let APP = '';
   function clean(u) {
-    try { const x = new URL(String(u).trim()); if (x.protocol !== 'https:' || x.hostname !== 'script.google.com') return ''; return x.origin + x.pathname; } catch (e) { return ''; }
+    try {
+      const x = new URL(String(u).trim()); if (x.protocol !== 'https:' || x.hostname !== 'script.google.com') return '';
+      const path = x.pathname.replace(/\/+$/, '').replace(/^\/a\/macros\/[^\/]+\//, '/macros/').replace(/^\/a\/[^\/]+\/macros\//, '/macros/');
+      return /^\/macros\/s\/[A-Za-z0-9_-]+\/(exec|dev)$/.test(path) ? x.origin + path : '';
+    } catch (e) { return ''; }
   }
-  try { APP = clean(new URLSearchParams(location.search).get('app')) || clean(localStorage.getItem('qa_app')); } catch (e) { /* */ }
+  try { APP = clean(localStorage.getItem('qa_app_m')) || clean(new URLSearchParams(location.search).get('app')) || clean(localStorage.getItem('qa_app')); } catch (e) { /* */ }
   if (APP) { try { localStorage.setItem('qa_app', APP); } catch (e) { /* */ } }
   function tokenFrom(t) {
     t = String(t || '').trim();
@@ -56,7 +63,12 @@ small{color:#5a6270}
     return /^[a-f0-9]{32}$/i.test(t) ? t.toLowerCase() : '';
   }
   function say(t, k) { const s = $('#status'); s.textContent = t; s.className = 'msg ' + (k || ''); s.hidden = false; }
-  function show() { $('#setup').hidden = !!APP; $('#scan').hidden = !APP; if (APP) start(); }
+  function show() {
+    $('#setup').hidden = !!APP; $('#scan').hidden = !APP;
+    try { $('#cur').value = APP; $('#last').value = localStorage.getItem('qa_last') || ''; } catch (e) { /* */ }
+    if (APP) start();
+  }
+  $('#test').onclick = () => { if (APP) window.open(APP, '_blank'); };
   let sc = null, done = false;
   async function start() {
     if (sc || typeof Html5Qrcode === 'undefined') { if (typeof Html5Qrcode === 'undefined') say('تعذر تحميل مكتبة المسح. تأكد من الاتصال بالإنترنت وأعد تحميل الصفحة.', 'err'); return; }
@@ -67,8 +79,8 @@ small{color:#5a6270}
         const t = tokenFrom(txt);
         if (!t) { say('هذا ليس رمز بطاقة تبرع صالحًا.', 'err'); return; }
         done = true; if (navigator.vibrate) navigator.vibrate(60);
-        say('تم قراءة الرمز… جارٍ فتح الاستقبال', 'ok');
-        sc.stop().catch(() => {}).then(() => { location.href = APP + '?page=reception&c=' + t; });
+        say('تم قراءة الرمز… جارٍ فتح: ' + APP.replace('https://', '').replace(/^(.{22}).*(.{16})$/, '$1…$2'), 'ok');
+        const dest = APP + '?page=reception&c=' + t; try { localStorage.setItem('qa_last', dest); } catch (e) { /* */ } sc.stop().catch(() => {}).then(() => { location.href = dest; });
       }, () => {});
       $('#cam').textContent = 'الكاميرا تعمل…'; $('#status').hidden = true;
     } catch (e) {
@@ -79,10 +91,10 @@ small{color:#5a6270}
   $('#cam').onclick = () => { done = false; start(); };
   $('#save').onclick = () => {
     const u = clean($('#appin').value);
-    if (!u) { const e = $('#seterr'); e.textContent = 'الرابط يجب أن يبدأ بـ https://script.google.com/'; e.hidden = false; return; }
-    APP = u; try { localStorage.setItem('qa_app', u); } catch (e) { /* */ } show();
+    if (!u) { const e = $('#seterr'); e.textContent = 'هذا ليس رابط تطبيق ويب. الشكل الصحيح: https://script.google.com/macros/s/…/exec (من «نشر ← إدارة عمليات النشر»).'; e.hidden = false; return; }
+    APP = u; try { localStorage.setItem('qa_app', u); localStorage.setItem('qa_app_m', u); } catch (e) { /* */ } show();
   };
-  $('#change').onclick = () => { APP = ''; try { localStorage.removeItem('qa_app'); } catch (e) { /* */ } if (sc) { sc.stop().catch(() => {}); sc = null; } show(); };
+  $('#change').onclick = () => { APP = ''; try { localStorage.removeItem('qa_app'); localStorage.removeItem('qa_app_m'); } catch (e) { /* */ } if (sc) { sc.stop().catch(() => {}); sc = null; } show(); };
   show();
 })();
 </script>
