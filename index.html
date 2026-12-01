@@ -628,7 +628,56 @@ function camReason(e) {
   if (/secure|https/i.test(n)) return 'الكاميرا تحتاج اتصالًا آمنًا (https).';
   return 'سبب غير معروف: ' + n.slice(0, 80);
 }
+/** معاينة وقراءة مباشرة بلا مكتبة واجهة: getUserMedia + BarcodeDetector أو jsQR (تعمل على Safari/iOS) */
+async function startLive() {
+  stopScan();
+  const box = $('#reader'); if (!box) return;
+  box.innerHTML = '<div style="position:relative;background:#111"><video id="vid" playsinline webkit-playsinline muted autoplay style="width:100%;display:block;max-height:62vh;object-fit:cover"></video>' +
+    '<div style="position:absolute;inset:14% 14%;border:3px solid rgba(255,255,255,.85);border-radius:18px;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.28)"></div></div>' +
+    '<div class="small" id="camst" style="padding:8px;color:#fff;background:#111">جارٍ تشغيل الكاميرا…</div>';
+  const vid = $('#vid'); vid.muted = true; vid.setAttribute('playsinline', ''); vid.setAttribute('webkit-playsinline', '');
+  let stream;
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error('https'), { name: 'SecureContext' });
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); }
+    catch (e) { if (/NotAllowed|Permission|denied/i.test(String(e && e.name))) throw e; stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); }
+  } catch (e) {
+    box.innerHTML = '<div class="alert warn" style="margin:10px;text-align:right"><b>تعذر تشغيل الكاميرا.</b><br>' + esc(camReason(e)) + '<br><span class="small">يمكنك استخدام «التقاط صورة» أو البحث بالرقم المرجعي.</span></div>';
+    return;
+  }
+  const live = { running: true, timer: 0, lastBad: 0 };
+  T.scanner = { stop: () => { live.running = false; clearTimeout(live.timer); try { stream.getTracks().forEach(t => t.stop()); } catch (e) { /* */ } try { vid.srcObject = null; } catch (e) { /* */ } return Promise.resolve(); }, clear: () => {} };
+  vid.srcObject = stream;
+  try { await vid.play(); } catch (e) { /* يبدأ تلقائيًا */ }
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  let det = null; if ('BarcodeDetector' in window) { try { det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; } }
+  let jsOk = typeof window.jsQR === 'function';
+  if (!det && !jsOk) { try { await loadScript(LIB.jsqr); jsOk = typeof window.jsQR === 'function'; } catch (e) { jsOk = false; } }
+  const st = $('#camst');
+  if (!det && !jsOk && st) st.textContent = 'الكاميرا تعمل، لكن تعذر تحميل مكتبة القراءة. استخدم «التقاط صورة» أو الرقم المرجعي.';
+  setTimeout(() => { const s2 = $('#camst'); if (!live.running || !s2) return; s2.textContent = (vid.videoWidth ? 'وجّه الكاميرا نحو رمز QR في البطاقة' : 'فُتحت الكاميرا لكنها لا تعرض صورة. أغلق التطبيقات الأخرى التي تستخدمها ثم اضغط «تشغيل الكاميرا».'); }, 1800);
+  const tick = async () => {
+    if (!live.running) return;
+    if (vid.readyState >= 2 && vid.videoWidth) {
+      const k = Math.min(1, 720 / vid.videoWidth); cv.width = Math.round(vid.videoWidth * k); cv.height = Math.round(vid.videoHeight * k);
+      cx.drawImage(vid, 0, 0, cv.width, cv.height);
+      let txt = '';
+      try {
+        if (det) { const r = await det.detect(cv); if (r && r[0]) txt = r[0].rawValue; }
+        else if (jsOk) { const d = cx.getImageData(0, 0, cv.width, cv.height); const r = window.jsQR(d.data, d.width, d.height, { inversionAttempts: 'dontInvert' }); if (r) txt = r.data; }
+      } catch (e) { /* إطار غير صالح */ }
+      if (txt) {
+        const t = tokenFrom(txt);
+        if (t) { if (navigator.vibrate) navigator.vibrate(60); stopScan(); box.innerHTML = ''; box.style.minHeight = '0'; lookup({ token: t }); return; }
+        if (Date.now() - live.lastBad > 2500) { live.lastBad = Date.now(); toast('هذا ليس رمز بطاقة تبرع صالحًا.', 'err'); }
+      }
+    }
+    live.timer = setTimeout(tick, 120);
+  };
+  tick();
+}
 async function startScan() {
+  if (window.QA_STATIC) { await startLive(); return; }
   const onOk = txt => {
     const t = tokenFrom(txt);
     if (!t) { toast('هذا ليس رمز بطاقة تبرع صالحًا.', 'err'); return; }
