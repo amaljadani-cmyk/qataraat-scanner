@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#B91F35">
+<meta name="referrer" content="no-referrer">
+<title>الاستقبال | قطرات أندلسية</title>
+<script>
+window.QA_STATIC = true;
+(function () {
+  function clean(u) {
+    try {
+      var x = new URL(String(u || '').trim()); if (x.protocol !== 'https:' || x.hostname !== 'script.google.com') return '';
+      var p = x.pathname.replace(/\/+$/, '').replace(/^\/a\/macros\/[^\/]+\//, '/macros/').replace(/^\/a\/[^\/]+\/macros\//, '/macros/');
+      return /^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(p) ? x.origin + p : '';
+    } catch (e) { return ''; }
+  }
+  var q = new URLSearchParams(location.search), stored = '';
+  try { stored = clean(localStorage.getItem('qa_api')); } catch (e) { /* */ }
+  window.QA_API = stored || clean(q.get('app')) || clean("https://script.google.com/macros/s/AKfycbzE_FG2zuq5yKWQRdwEZZfUfJYNJ1a6a618v3912LkajjX427Tdm1KHXKFL46U8UvUb/exec") || '';
+  window.QA_CODE = String(q.get('c') || '').slice(0, 64);
+  try { if (q.has('c') && window.history && history.replaceState) history.replaceState(null, '', location.pathname); } catch (e) { /* */ }
+})();
+const BOOT = { brand: null, page: 'reception', token: '', code: window.QA_CODE, appUrl: window.QA_API,
+  app: { name: "قطرات أندلسية", nameEn: "Qataraat Andalusiah", slogan: "قطرة منك.. حياة لغيرك", org: "مدارس الأندلس الأهلية والعالمية – فرع المنار", company: "شركة الأندلس التعليمية" } };
+</script>
+<style>
+:root{
+  --red:#B91F35;--red-2:#E53945;--pink:#FCEBED;--white:#FFFFFF;--gray:#F4F5F7;--ink:#252B36;--ink-2:#5C6573;--line:#E6E8EC;
+  --blue:#004D9F;--blue-2:#0C96C5;--navy:#0F2771;
+  --ok:#1E8E5A;--ok-bg:#E6F5EE;--warn:#B7791F;--warn-bg:#FFF4DC;
+  --r:22px;--r-sm:14px;--shadow:0 10px 34px rgba(37,43,54,.08);--shadow-sm:0 2px 12px rgba(37,43,54,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;font-size:118%}
+@media(max-width:600px){html{font-size:112%}}
+body{font-family:'Somar','Tahoma','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--gray);direction:rtl;line-height:1.75;font-size:1rem;min-height:100vh}
+h1,h2,h3,h4{font-weight:700;line-height:1.35}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue);text-decoration:none}
+img{max-width:100%}
+[hidden]{display:none!important}
+.container{max-width:1100px;margin:0 auto;padding:0 18px}
+.muted{color:var(--ink-2)} .small{font-size:.86rem} .center{text-align:center} .ltr{direction:ltr;unicode-bidi:plaintext;text-align:right}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center} .grow{flex:1}
+.mt{margin-top:14px} .mt2{margin-top:26px} .mb{margin-bottom:14px}
+
+/* ---------- الأزرار ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;border-radius:999px;padding:13px 26px;font-weight:700;font-size:1rem;transition:transform .15s,box-shadow .2s,background .2s,opacity .2s;text-decoration:none;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn[disabled],.btn.disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-primary{background:linear-gradient(135deg,var(--red) 0%,var(--red-2) 100%);color:#fff;box-shadow:0 8px 22px rgba(185,31,53,.28)}
+.btn-primary:hover:not([disabled]){box-shadow:0 12px 28px rgba(185,31,53,.38)}
+.btn-ghost{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--pink)}
+.btn-ghost:hover{background:var(--pink)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-light{background:#fff;color:var(--red)}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-sm{padding:8px 16px;font-size:.88rem}
+.btn-block{display:flex;width:100%}
+.btn .spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- البطاقات والنماذج ---------- */
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:26px}
+.card-sm{background:#fff;border-radius:var(--r-sm);box-shadow:var(--shadow-sm);padding:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-weight:600;font-size:.95rem}
+.field .opt{color:var(--ink-2);font-weight:400;font-size:.8rem}
+.input,.select,.textarea{width:100%;border:2px solid var(--line);background:#fff;border-radius:var(--r-sm);padding:12px 14px;outline:0;transition:border .2s,box-shadow .2s}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--red-2);box-shadow:0 0 0 4px rgba(229,57,69,.12)}
+.input.err,.select.err{border-color:var(--red)}
+.textarea{min-height:110px;resize:vertical}
+.err-msg{color:var(--red);font-size:.84rem;min-height:1.1em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:600;font-size:.92rem;transition:.15s}
+.chip.on{border-color:var(--red);background:var(--pink);color:var(--red)}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:16px;border-radius:var(--r-sm);background:var(--pink);border:2px solid transparent;transition:.2s}
+.check.on{border-color:var(--red)}
+.check input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:3px}
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}
+.switch input{width:20px;height:20px;accent-color:var(--red)}
+
+/* ---------- الشارات والحالات ---------- */
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;background:var(--gray);color:var(--ink-2);white-space:nowrap}
+.st-CONFIRMED{background:#E5EEF9;color:var(--blue)} .st-ARRIVED{background:#E1F4FA;color:#07708F}
+.st-AWAITING_MEDICAL{background:var(--warn-bg);color:var(--warn)} .st-PASSED,.st-COMPLETED{background:var(--ok-bg);color:var(--ok)}
+.st-INELIGIBLE{background:var(--pink);color:var(--red)} .st-NO_SHOW,.st-CANCELLED{background:#ECEEF1;color:#6B7380}
+.st-CANCELLED{text-decoration:line-through}
+.flag{background:var(--warn-bg);color:var(--warn);border-radius:var(--r-sm);padding:10px 14px;font-weight:600}
+
+/* ---------- الشريط العلوي ---------- */
+.topbar{background:#fff;box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:30}
+.topbar .in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;min-height:68px}
+.lockup{display:flex;align-items:center;gap:18px}
+.lockup .sep{width:1px;height:56px;background:var(--line)}
+.logo{height:88px;width:auto;display:block;object-fit:contain}
+.logo.sm{height:76px} .logo.xs{height:58px}
+@media(max-width:600px){.logo{height:64px}.logo.sm{height:58px}.logo.xs{height:46px}.lockup{gap:6px}.lockup .sep{height:44px}.topbar .in{flex-wrap:wrap;justify-content:center;row-gap:4px}.logo-txt{max-width:90px}}
+.logo-txt{font-weight:700;font-size:.82rem;color:var(--navy);line-height:1.2;max-width:120px}
+.logo-txt.w{color:#fff}
+.brandname{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.brandname b{color:var(--red);font-size:1.15rem} .brandname small{color:var(--ink-2);font-size:.72rem;letter-spacing:.04em;direction:ltr}
+
+/* ---------- الجداول ---------- */
+.tbl-wrap{overflow:auto;border-radius:var(--r-sm);border:1px solid var(--line);background:#fff}
+table.tbl{width:100%;border-collapse:collapse;min-width:620px}
+.tbl th{background:var(--pink);color:var(--red);text-align:right;padding:11px 14px;font-size:.88rem;white-space:nowrap;position:sticky;top:0}
+.tbl td{padding:11px 14px;border-top:1px solid var(--line);font-size:.93rem;vertical-align:middle}
+.tbl tr:hover td{background:#fafbfc}
+.tbl .acts{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ---------- نافذة منبثقة وتنبيهات ---------- */
+.overlay{position:fixed;inset:0;background:rgba(20,24,32,.55);backdrop-filter:blur(3px);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.modal{background:#fff;border-radius:var(--r) var(--r) 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:24px;animation:rise .25s}
+.modal h3{margin-bottom:14px;color:var(--red)}
+.modal .btns{display:flex;gap:10px;justify-content:flex-start;margin-top:18px;flex-wrap:wrap}
+@media(min-width:700px){.overlay{align-items:center}.modal{border-radius:var(--r)}}
+@keyframes fade{from{opacity:0}} @keyframes rise{from{transform:translateY(24px);opacity:0}}
+#toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,460px);pointer-events:none}
+.toast{background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;box-shadow:var(--shadow);font-weight:600;animation:rise .25s;pointer-events:auto;width:100%;text-align:center}
+.toast.ok{background:var(--ok)} .toast.err{background:var(--red)}
+.loading{display:flex;align-items:center;justify-content:center;padding:60px 0;gap:12px;color:var(--ink-2)}
+.loading .spin{width:26px;height:26px;border:3px solid var(--pink);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}
+.empty{text-align:center;padding:34px 10px;color:var(--ink-2)}
+
+/* ---------- أيقونات ونبض ---------- */
+.ico{width:1.2em;height:1.2em;fill:currentColor;vertical-align:-.2em;flex:none}
+.pulse-line{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:260;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:0}}
+.heartbeat{animation:beat 1.6s ease-in-out infinite;transform-origin:center}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+
+/* ---------- الطباعة ---------- */
+@media print{
+  body{background:#fff} .topbar,.noprint,#toasts,.stepper,.btn{display:none!important}
+  .card,.card-sm{box-shadow:none}
+}
+</style>
+<script>
+/* ======================= أدوات مشتركة ======================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uuid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* قد يكون التخزين غير متاح */ } };
+const toLatin = s => String(s || '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776);
+
+/** نقل fetch للواجهة المستضافة خارج Apps Script (GitHub): طلب بسيط text/plain بلا كوكيز، فلا تتأثر بتعدد حسابات Google */
+async function rpcFetch(action, p, token) {
+  let res;
+  try {
+    res = await fetch(window.QA_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, p: p || {}, token: token || '' }), redirect: 'follow', credentials: 'omit' });
+  } catch (e) { throw Object.assign(new Error('تعذر الاتصال بالخادم. تحقق من الإنترنت ومن رابط الخادم في «إعدادات الاتصال».'), { code: 'network' }); }
+  let r;
+  try { r = await res.json(); } catch (e) { throw Object.assign(new Error('استجابة غير صالحة من الخادم. تأكد أن رابط الخادم هو رابط التطبيق المنشور (ينتهي بـ /exec) وأن الوصول «أي شخص»، وأنك نشرت إصدارًا جديدًا بعد التحديث.'), { code: 'badresp' }); }
+  if (r && r.ok) return r.data;
+  throw Object.assign(new Error((r && r.error) || 'تعذر تنفيذ الطلب.'), { code: (r && r.code) || 'server' });
+}
+function rpc(action, p, token) {
+  if (window.QA_API) return rpcFetch(action, p, token);
+  return new Promise((resolve, reject) => {
+    if (!window.google || !google.script || !google.script.run) { reject(Object.assign(new Error('الصفحة تعمل خارج Google Apps Script.'), { code: 'env' })); return; }
+    google.script.run
+      .withSuccessHandler(r => {
+        if (r && r.ok) resolve(r.data);
+        else reject(Object.assign(new Error((r && r.error) || (r ? 'تعذر تنفيذ الطلب.' : 'وصلت استجابة فارغة من الخادم. افتح محرر Apps Script ثم شغّل الدالة diagnose وراجع سجل التنفيذ.')), { code: r ? r.code : 'empty' }));
+      })
+      .withFailureHandler(() => reject(Object.assign(new Error('تعذر الاتصال بالخادم. تحقق من الإنترنت وحاول مجددًا.'), { code: 'network' })))
+      .api({ action: action, p: p || {}, token: token || '' });
+  });
+}
+
+const ICON = {
+  drop: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 2.2s-6.6 7.5-6.6 12.4a6.6 6.6 0 0013.2 0C18.6 9.7 12 2.2 12 2.2z"/></svg>',
+  heart: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 5 6 5c2 0 3.4 1.1 4 2.2h4c.6-1.1 2-2.2 4-2.2 3.4 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z" transform="translate(0 -.5)"/></svg>',
+  check: '<svg class="ico" viewBox="0 0 24 24"><path d="M9.2 16.6L4.9 12.3l-1.4 1.4 5.7 5.7L21 7.6l-1.4-1.4z"/></svg>',
+  pin: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>',
+  cal: '<svg class="ico" viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2V2h-2v2H9V2zM5 10h14v10H5z"/></svg>',
+  clock: '<svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5h-2v6l5 3 1-1.7-4-2.3z"/></svg>',
+  wa: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11 11 0 01-4.6-4c-.9-1.2-1.4-2.5-1.4-3.7 0-1.2.6-1.8.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7a8 8 0 002.4 2.2c.3.2.5.1.7-.1l.7-.9c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.2.1.8-.1 1.3z"/></svg>',
+  wallet: '<svg class="ico" viewBox="0 0 24 24"><path d="M3 6a2 2 0 012-2h13v3H5a0 0 0 000 0v11h14v-3h2v4a2 2 0 01-2 2H5a2 2 0 01-2-2zm16 5h3v5h-3a2.5 2.5 0 010-5z"/></svg>',
+  dl: '<svg class="ico" viewBox="0 0 24 24"><path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"/></svg>',
+  print: '<svg class="ico" viewBox="0 0 24 24"><path d="M19 8H5a3 3 0 00-3 3v6h4v4h12v-4h4v-6a3 3 0 00-3-3zM16 19H8v-5h8zm3-8.5a1 1 0 110-2 1 1 0 010 2zM18 3H6v4h12z"/></svg>',
+  pulse: '<svg class="ico" viewBox="0 0 24 24"><path d="M3 13h4l2-6 4 12 2.500-8H21v-2h-4.600L14 14.500 10 3 7.500 11H3z"/></svg>',
+  qr: '<svg class="ico" viewBox="0 0 24 24"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 2v-3h3v3z"/></svg>',
+  user: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4 0-8 2-8 5v3h16v-3c0-3-4-5-8-5z"/></svg>',
+  apple: '<svg class="ico" viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.200-.8-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8 1.500 0 1.900.8 3.200.8 1.300 0 2.100-1.200 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.400-.9-2.400-3.600zM14 5.400c.7-.8 1.100-1.900 1-3-1 0-2.100.7-2.800 1.500-.6.700-1.200 1.800-1 2.900 1.100.1 2.100-.6 2.800-1.400z"/></svg>',
+  google: '<svg class="ico" viewBox="0 0 24 24"><path d="M21.800 10.200H12v3.900h5.600c-.5 2.500-2.600 3.900-5.600 3.900a6.200 6.200 0 010-12.400c1.500 0 2.800.5 3.800 1.400l2.800-2.800A10.100 10.100 0 0012 2a10 10 0 100 20c5.800 0 9.700-4.100 9.700-9.800 0-.7-.1-1.300-.2-2z"/></svg>'
+};
+const pulseSvg = '<svg viewBox="0 0 120 30" width="120" height="30"><path class="pulse-line" d="M0 15h30l6-12 10 24 8-18 6 6h60"/></svg>';
+
+function toast(msg, type) {
+  let box = $('#toasts');
+  if (!box) { box = document.createElement('div'); box.id = 'toasts'; document.body.appendChild(box); }
+  const t = document.createElement('div');
+  t.className = 'toast ' + (type || '');
+  t.textContent = msg;
+  box.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 300); }, type === 'err' ? 5200 : 3200);
+}
+
+function openModal(html, opts) {
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.innerHTML = '<div class="modal" role="dialog" aria-modal="true">' + html + '</div>';
+  ov.addEventListener('click', e => { if (e.target === ov && !(opts && opts.sticky)) closeModal(ov); });
+  document.body.appendChild(ov);
+  return ov;
+}
+function closeModal(ov) { (ov || $('.overlay'))?.remove(); }
+function confirmBox(message, okLabel, danger) {
+  return new Promise(res => {
+    const ov = openModal('<h3>تأكيد</h3><p>' + esc(message) + '</p><div class="btns"><button class="btn ' + (danger ? 'btn-primary' : 'btn-blue') + '" data-y>' + esc(okLabel || 'تأكيد') + '</button><button class="btn btn-ghost" data-n>إلغاء</button></div>');
+    $('[data-y]', ov).onclick = () => { closeModal(ov); res(true); };
+    $('[data-n]', ov).onclick = () => { closeModal(ov); res(false); };
+  });
+}
+
+/** يعطّل الزر ويعرض مؤشرًا أثناء تنفيذ العملية */
+async function busy(btn, fn) {
+  if (btn.disabled) return;
+  const old = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>' + '<span>جارٍ التنفيذ…</span>';
+  try { return await fn(); } finally { btn.disabled = false; btn.innerHTML = old; }
+}
+
+function loadScript(url) {
+  return new Promise((res, rej) => {
+    if ($('script[src="' + url + '"]')) { res(); return; }
+    const s = document.createElement('script');
+    s.src = url; s.onload = () => res(); s.onerror = () => rej(new Error('تعذر تحميل مكتبة خارجية: ' + url));
+    document.head.appendChild(s);
+  });
+}
+const LIB = {
+  qr: 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',
+  h2c: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+  scan: 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js',
+  jsqr: 'https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js'
+};
+async function renderQR(el, text, size) {
+  el.innerHTML = '';
+  try {
+    await loadScript(LIB.qr);
+    new QRCode(el, { text: text, width: size, height: size, colorDark: '#252B36', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.L });
+    const q = el.firstElementChild; if (q) { el.style.background = '#fff'; el.style.padding = '10px'; el.style.display = 'inline-block'; el.style.borderRadius = '8px'; }
+  } catch (e) { el.innerHTML = '<div class="small muted" style="padding:14px">تعذر رسم الرمز. استخدم الرقم المرجعي.</div>'; }
+}
+
+/* ---------- الهوية البصرية: شعارات وخط Somar من Drive ---------- */
+const Brand = { logos: (lsGet('qa_logos2') || {}).data || {} };
+const LOGO_TXT = { ahli: 'مدارس الأندلس الأهلية', alami: 'مدارس الأندلس العالمية', company: 'شركة الأندلس التعليمية' };
+function logoImg(key, cls) {
+  const name = key.split('.')[0], white = key.split('.')[1] === 'white';
+  return '<span class="logo-wrap" style="display:inline-flex;align-items:center">' +
+    '<img class="logo ' + (cls || '') + '" data-logo="' + key + '" alt="' + esc(LOGO_TXT[name]) + '" hidden>' +
+    '<span class="logo-txt ' + (white ? 'w' : '') + '" data-logo-txt="' + key + '">' + esc(LOGO_TXT[name]) + '</span></span>';
+}
+function lockup(white, cls) {
+  const v = white ? 'white' : 'color';
+  return '<div class="lockup">' + logoImg('company.' + v, cls) + '<span class="sep" style="' + (white ? 'background:rgba(255,255,255,.35)' : '') + '"></span>' +
+    logoImg('ahli.' + v, cls) + '<span class="sep" style="' + (white ? 'background:rgba(255,255,255,.35)' : '') + '"></span>' + logoImg('alami.' + v, cls) + '</div>';
+}
+function applyLogos(root) {
+  $$('img[data-logo]', root).forEach(img => {
+    const src = Brand.logos[img.dataset.logo];
+    const txt = img.parentNode.querySelector('[data-logo-txt]');
+    if (src) {
+      img.onerror = () => { img.hidden = true; if (txt) txt.hidden = false; };
+      if (img.getAttribute('src') !== src) img.src = src;
+      img.hidden = false; if (txt) txt.hidden = true;
+    }
+  });
+}
+async function applyFonts(f) {
+  const defs = [['regular', '400'], ['semibold', '600'], ['bold', '700']];
+  for (const d of defs) {
+    if (!f[d[0]]) continue;
+    try { const face = new FontFace('Somar', 'url(' + f[d[0]] + ')', { weight: d[1] }); await face.load(); document.fonts.add(face); } catch (e) { /* نستمر بالخط البديل */ }
+  }
+}
+/** يقصّ الهوامش الشفافة/البيضاء حول الشعار ويصغّره، فيظهر كل شعار بحجمه الحقيقي المتناسق */
+function trimLogo(src) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const k = Math.min(1, 520 / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+        const d = x.getImageData(0, 0, w, h).data;
+        let hasAlpha = false;
+        for (let i = 3; i < d.length; i += 4) { if (d[i] < 200) { hasAlpha = true; break; } }
+        let x0 = w, y0 = h, x1 = -1, y1 = -1;
+        for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+          const i = (yy * w + xx) * 4;
+          const on = hasAlpha ? d[i + 3] > 24 : !(d[i] > 240 && d[i + 1] > 240 && d[i + 2] > 240);
+          if (on) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+        }
+        if (x1 < 0) { res(src); return; }
+        const pad = Math.round(Math.max(w, h) * 0.015);
+        x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+        const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+        o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+        res(o.toDataURL('image/png'));
+      } catch (e) { res(src); }
+    };
+    img.onerror = () => res(src);
+    img.src = src;
+  });
+}
+async function loadBrand() {
+  // الشعارات والخط المحفوظان محليًا يُطبَّقان فورًا (الشعارات طُبّقت أصلًا عند تحميل الصفحة)
+  const cf = lsGet('qa_fonts'), cl = lsGet('qa_logos2');
+  if (cf && cf.data) applyFonts(cf.data);
+  let meta = BOOT.brand && BOOT.brand.v;
+  if (!meta) { try { meta = await rpc('brandMeta'); } catch (e) { return; } }
+  const logos = (async () => {
+    try {
+      if (cl && cl.v === meta.logos && cl.data) return;
+      let raw = BOOT.brand && BOOT.brand.v && BOOT.brand.v.logos === meta.logos ? BOOT.brand.logos : null;
+      if (!raw) raw = await rpc('brandLogos');
+      const out = {};
+      for (const k of Object.keys(raw || {})) out[k] = await trimLogo(raw[k]);
+      lsSet('qa_logos2', { v: meta.logos, data: out });
+      Brand.logos = out; applyLogos();
+    } catch (e) { /* نبقي الاسم النصي */ }
+  })();
+  const fonts = (async () => {
+    try {
+      if (cf && cf.v === meta.fonts && cf.data) return;
+      const data = await rpc('brandFonts');
+      lsSet('qa_fonts', { v: meta.fonts, data: data });
+      await applyFonts(data || {});
+    } catch (e) { /* خط بديل */ }
+  })();
+  await Promise.all([logos, fonts]);
+}
+/** نافذة إجبارية لتغيير كلمة المرور المؤقتة */
+function forcePassword(token, onDone, onLogout) {
+  if ($('#fpw')) return;
+  const ov = openModal('<div id="fpw"><h3>تغيير كلمة المرور المؤقتة</h3><p class="muted mb">دخلت بكلمة مرور مؤقتة. اختر كلمة مرور جديدة (8 أحرف فأكثر وليست 11223344) للمتابعة.</p>' +
+    '<div class="field"><label>كلمة المرور الحالية (المؤقتة)</label><input class="input ltr" type="password" id="fp0" autocomplete="current-password"></div>' +
+    '<div class="field"><label>كلمة المرور الجديدة</label><input class="input ltr" type="password" id="fp1" autocomplete="new-password"></div>' +
+    '<div class="field"><label>تأكيد كلمة المرور الجديدة</label><input class="input ltr" type="password" id="fp2" autocomplete="new-password"></div>' +
+    '<div class="err-msg" id="fpe"></div><div class="btns"><button class="btn btn-primary" id="fpok">حفظ ومتابعة</button><button class="btn btn-ghost" id="fpx">خروج</button></div></div>', { sticky: true });
+  $('#fpx', ov).onclick = () => { closeModal(ov); onLogout && onLogout(); };
+  $('#fpok', ov).onclick = e => busy(e.currentTarget, async () => {
+    const n = $('#fp1', ov).value;
+    if (n !== $('#fp2', ov).value) { $('#fpe', ov).textContent = 'كلمتا المرور الجديدتان غير متطابقتين.'; return; }
+    try { await rpc('changePassword', { oldPassword: $('#fp0', ov).value, newPassword: n }, token); closeModal(ov); toast('تم تغيير كلمة المرور', 'ok'); onDone && onDone(); }
+    catch (err) { $('#fpe', ov).textContent = err.message; }
+  });
+}
+
+const stBadge = (state, label) => '<span class="badge st-' + esc(state) + '">' + esc(label) + '</span>';
+function download(filename, mime, base64) {
+  const bin = atob(base64), arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([arr], { type: mime }));
+  const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+}
+function fileToBase64(file) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('تعذر قراءة الملف')); r.readAsDataURL(file); });
+}
+const devInfo = (() => {
+  const ua = navigator.userAgent || '';
+  const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  return { ios: ios, android: /Android/i.test(ua) };
+})();
+</script>
+
+<style>
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,var(--pink),#fff 60%)}
+.login{width:min(430px,100%);text-align:center}
+.login .lockup{justify-content:center;margin-bottom:12px}
+.login h1{color:var(--red);font-size:1.45rem;margin-bottom:4px}
+.wrap{max-width:900px;margin:0 auto;padding:16px 14px 70px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}
+.tabs .chip{white-space:nowrap;font-size:1rem;padding:11px 20px}
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.cnt div{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:var(--shadow-sm);text-align:center}
+.cnt b{display:block;font-size:1.6rem;color:var(--red)} .cnt span{font-size:.82rem;color:var(--ink-2);font-weight:600}
+.scanbox{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--shadow-sm)}
+#reader:empty{display:none}
+#reader{width:100%;max-width:420px;margin:0 auto;border-radius:16px;overflow:hidden;background:#111;min-height:120px}
+.res{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-top:14px;border-right:6px solid var(--blue-2)}
+.res.ok{border-color:var(--ok)} .res.bad{border-color:var(--red)} .res.warn{border-color:#D98E04}
+.res h2{font-size:1.35rem;margin-bottom:2px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0;font-size:.95rem}
+.kv dt{color:var(--ink-2);font-weight:600}
+.alert{padding:12px 14px;border-radius:12px;font-weight:600;margin:10px 0}
+.alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.bad{background:var(--pink);color:var(--red)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+.big{font-size:1.05rem;padding:15px 20px}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.item{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm);margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;cursor:pointer}
+.item:hover{background:var(--pink)}
+.item .nm{font-weight:700} .item .meta{font-size:.84rem;color:var(--ink-2)}
+.group-h{margin:16px 0 6px;font-weight:800;color:var(--red)}
+@media(max-width:600px){.who .small{display:none}.who{white-space:nowrap}.topbar .in{gap:6px}.wrap{padding:12px 10px 60px}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const T = { token: '', user: null, tab: 'scan', scanner: null, last: null, timer: null };
+try { T.token = localStorage.getItem('qa_rtok') || ''; } catch (e) { /* */ }
+const root = $('#app');
+const ALLOWED = ['admin', 'supervisor', 'reception', 'medical'];
+const MED_STATES = [['AWAITING_MEDICAL', 'بانتظار التقييم الطبي', 'btn-ghost'], ['PASSED', 'اجتاز التقييم الطبي', 'btn-ok'], ['INELIGIBLE', 'غير مؤهل وفق قرار الفريق المختص', 'btn-ghost'], ['COMPLETED', 'اكتملت الزيارة', 'btn-blue']];
+const ARRIVED = ['ARRIVED', 'AWAITING_MEDICAL', 'PASSED', 'INELIGIBLE', 'COMPLETED'];
+
+async function api(action, p) {
+  try { return await rpc(action, p, T.token); }
+  catch (e) {
+    if (e.code === 'auth') logout(true);
+    else if (e.code === 'must_change') forcePassword(T.token, () => { if (T.user) T.user.mustChange = false; show(T.tab); }, () => logout(false));
+    throw e;
+  }
+}
+const showErr = e => toast(e.message || 'حدث خطأ', 'err');
+const can = p => T.user && T.user.perms.indexOf(p) !== -1;
+
+/* ---------- استخراج رمز المتبرع من نص QR ---------- */
+function tokenFrom(text) {
+  const t = String(text || '').trim();
+  const m = t.match(/[?&]c=([a-f0-9]{32})(?:[&#]|$)/i);
+  if (m) return m[1].toLowerCase();
+  return /^[a-f0-9]{32}$/i.test(t) ? t.toLowerCase() : '';
+}
+
+/* ======================= إعدادات الاتصال (نسخة GitHub فقط) ======================= */
+function connBox() {
+  return '<details class="mt" id="conn"' + (window.QA_API ? '' : ' open') + ' style="text-align:right"><summary class="small muted" style="cursor:pointer">إعدادات الاتصال بالخادم</summary>' +
+    '<p class="small muted mt">الصق رابط تطبيق الويب (ينتهي بـ <span class="ltr">/exec</span>) من «نشر ← إدارة عمليات النشر».</p>' +
+    '<div class="field"><input class="input ltr" id="apiu" placeholder="https://script.google.com/macros/s/.../exec" value="' + esc(window.QA_API || '') + '"></div>' +
+    '<div class="mrow"><button class="btn btn-ghost btn-sm" id="apisave">حفظ الرابط</button><button class="btn btn-ghost btn-sm" id="apitest">اختبار الاتصال</button></div><div class="small mt" id="apimsg"></div></details>';
+}
+function cleanApi(u) {
+  try {
+    const x = new URL(String(u || '').trim()); if (x.protocol !== 'https:' || x.hostname !== 'script.google.com') return '';
+    const path = x.pathname.replace(/\/+$/, '').replace(/^\/a\/macros\/[^\/]+\//, '/macros/').replace(/^\/a\/[^\/]+\/macros\//, '/macros/');
+    return /^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(path) ? x.origin + path : '';
+  } catch (e) { return ''; }
+}
+function bindConn() {
+  const msg = (t, ok) => { const m = $('#apimsg'); if (m) { m.textContent = t; m.style.color = ok ? 'var(--ok)' : 'var(--red)'; } };
+  $('#apisave').onclick = () => {
+    const u = cleanApi($('#apiu').value);
+    if (!u) { msg('هذا ليس رابط تطبيق ويب صحيحًا. الشكل: https://script.google.com/macros/s/…/exec', false); return; }
+    window.QA_API = u; try { localStorage.setItem('qa_api', u); } catch (e) { /* */ }
+    msg('تم حفظ الرابط.', true); try { loadBrand(); } catch (e) { /* */ }
+  };
+  $('#apitest').onclick = async () => {
+    const u = cleanApi($('#apiu').value) || window.QA_API;
+    if (!u) { msg('اكتب رابط التطبيق أولًا.', false); return; }
+    window.QA_API = u;
+    await busy($('#apitest'), async () => {
+      try { await rpc('brandMeta', {}); msg('الاتصال ناجح ✔', true); try { localStorage.setItem('qa_api', u); } catch (e) { /* */ } }
+      catch (e) { msg(e.message, false); }
+    });
+  };
+}
+
+/* ======================= الدخول ======================= */
+function viewLogin(msg) {
+  stopScan();
+  root.innerHTML = '<div class="login-wrap"><div class="card login">' + lockup(false) + '<h1>الاستقبال والفريق الطبي</h1><p class="muted mb">' + esc(BOOT.app.name) + '</p>' +
+    '<div class="field" style="text-align:right"><label for="u">اسم المستخدم</label><input class="input ltr" id="u" autocomplete="username" autocapitalize="none"></div>' +
+    '<div class="field" style="text-align:right"><label for="p">كلمة المرور</label><input class="input ltr" id="p" type="password" autocomplete="current-password"></div>' +
+    '<div class="err-msg" id="le">' + esc(msg || '') + '</div><button class="btn btn-primary btn-block" id="go">دخول</button>' +
+    (BOOT.code ? '<p class="small muted mt">بعد الدخول سيُفتح سجل صاحب البطاقة التي مسحتها تلقائيًا.</p>' : '') +
+    (window.QA_STATIC ? connBox() : '') + '</div></div>';
+  applyLogos(root);
+  if (window.QA_STATIC) bindConn();
+  const go = async () => {
+    await busy($('#go'), async () => {
+      try {
+        const r = await rpc('login', { username: $('#u').value, password: $('#p').value });
+        if (!ALLOWED.includes(r.user.role)) { rpc('logout', {}, r.token).catch(() => {}); $('#le').textContent = 'هذا الحساب غير مخصص لواجهة الاستقبال.'; return; }
+        T.token = r.token; T.user = r.user; try { localStorage.setItem('qa_rtok', r.token); } catch (e) { /* */ }
+        if (r.user.mustChange) forcePassword(T.token, () => { T.user.mustChange = false; enter(); }, () => logout(false)); else enter();
+      } catch (e) { $('#le').textContent = e.message; }
+    });
+  };
+  $('#go').onclick = go; $('#p').onkeydown = e => { if (e.key === 'Enter') go(); }; $('#u').onkeydown = e => { if (e.key === 'Enter') $('#p').focus(); };
+}
+function logout(silent) {
+  clearInterval(T.timer); stopScan();
+  if (!silent && T.token) rpc('logout', {}, T.token).catch(() => {});
+  T.token = ''; T.user = null; try { localStorage.removeItem('qa_rtok'); } catch (e) { /* */ }
+  viewLogin(silent ? 'انتهت الجلسة، سجّل الدخول من جديد.' : '');
+}
+
+/* ======================= الهيكل ======================= */
+function enter() {
+  const tabs = [['scan', 'مسح QR'], ['search', 'بحث'], ['all', 'كل المسجلين'], ['late', 'المتأخرون'], ['absent', 'لم يحضروا'], ['arrived', 'الحاضرون']];
+  if (can('medical')) tabs.push(['medical', 'القائمة الطبية']);
+  T.tabs = tabs;
+  root.innerHTML = '<div class="topbar"><div class="container in">' + lockup(false, 'sm') + '<div class="row"><div class="who" style="text-align:left"><b>' + esc(T.user.name) + '</b><div class="small muted">' + esc(T.user.roleLabel) + '</div></div><button class="btn btn-dark btn-sm" id="out">خروج</button></div></div></div>' +
+    '<div class="wrap"><div id="counts" class="cnt"></div><div class="tabs" id="tabs">' + tabs.map(t => '<button class="chip" data-t="' + t[0] + '">' + t[1] + '</button>').join('') + '</div><div id="view"></div></div>';
+  applyLogos(root);
+  $('#out').onclick = () => logout(false);
+  $('#tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) show(b.dataset.t); };
+  const code = BOOT.code && tokenFrom(BOOT.code);
+  show(code ? 'scan' : 'scan');
+  if (code) { BOOT.code = ''; lookup({ token: code }); }
+  refreshCounts(); T.timer = setInterval(() => { if (!document.hidden) refreshCounts(); }, 20000);
+}
+async function refreshCounts() {
+  try {
+    const d = await api('recList', { kind: 'all' });
+    const med = can('medical') ? '<div><b>' + d.counts.medical + '</b><span>في المسار الطبي</span></div>' : '';
+    $('#counts').innerHTML = '<div><b>' + d.counts.all + '</b><span>المسجلون</span></div><div><b>' + d.counts.arrived + '</b><span>الحاضرون</span></div><div><b>' + d.counts.late + '</b><span>متأخرون</span></div><div><b>' + d.counts.absent + '</b><span>لم يحضروا</span></div>' + med +
+      '<div style="grid-column:1/-1;background:transparent;box-shadow:none;padding:0" class="small muted">' + esc(d.campaignName) + (d.dateText ? ' • ' + esc(d.dateText) : ' • لم يُحدَّد تاريخ الحملة') + '</div>';
+    T.meta = d;
+    if (T.tab === 'scan' && d.scannerUrl && !T.scanBtn && $('#result') && !$('#result').innerHTML.trim()) { T.scanBtn = true; viewScan($('#view')); }
+  } catch (e) { /* يُترك للعمليات الأخرى إظهار الخطأ */ }
+}
+function show(tab) {
+  T.tab = tab; $$('#tabs .chip').forEach(c => c.classList.toggle('on', c.dataset.t === tab));
+  if (tab !== 'scan') stopScan();
+  const v = $('#view'); v.innerHTML = '';
+  if (tab === 'scan') viewScan(v); else if (tab === 'search') viewSearch(v); else viewList(v, tab);
+}
+
+/* ======================= المسح ======================= */
+function stopScan() { const s = T.scanner; T.scanner = null; if (s) { try { s.stop().then(() => s.clear()).catch(() => {}); } catch (e) { /* */ } } }
+/** قراءة رمز QR من صورة بعدة محاولات: BarcodeDetector ثم jsQR (بأحجام متعددة) ثم html5-qrcode.
+ *  ترمي خطأ برمز سبب واضح: lib (تعذر تحميل مكتبة) أو none (لم يُعثر على رمز). */
+async function decodePhoto(file) {
+  const why = [];
+  let bmp = null;
+  try { bmp = await createImageBitmap(file); } catch (e) { why.push('bitmap'); }
+  const canvases = [];
+  if (bmp) {
+    [1600, 1000, 640].forEach(mx => {
+      const k = Math.min(1, mx / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+      c.getContext('2d', { willReadFrequently: true }).drawImage(bmp, 0, 0, c.width, c.height);
+      canvases.push(c);
+    });
+  }
+  if ('BarcodeDetector' in window) {
+    try {
+      const det = new BarcodeDetector({ formats: ['qr_code'] });
+      for (const src of [bmp].concat(canvases)) {
+        if (!src) continue;
+        const res = await det.detect(src);
+        if (res && res[0] && res[0].rawValue) return res[0].rawValue;
+      }
+    } catch (e) { why.push('bd'); }
+  }
+  let jsOk = false;
+  try { await loadScript(LIB.jsqr); jsOk = typeof window.jsQR === 'function'; } catch (e) { /* */ }
+  if (jsOk) {
+    for (const c of canvases) {
+      const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height);
+      const r = window.jsQR(d.data, d.width, d.height, { inversionAttempts: 'attemptBoth' });
+      if (r && r.data) return r.data;
+    }
+  } else why.push('jsqr-load');
+  try {
+    await loadScript(LIB.scan);
+    const h = new Html5Qrcode('reader');
+    try { return await h.scanFile(file, false); } finally { try { h.clear(); } catch (x) { /* */ } }
+  } catch (e) { if (!window.Html5Qrcode) why.push('h5-load'); }
+  const err = new Error(why.indexOf('jsqr-load') !== -1 && why.indexOf('h5-load') !== -1 ? 'lib' : 'none');
+  err.code = err.message; err.why = why.join(',');
+  throw err;
+}
+function viewScanStatic(v) {
+  v.innerHTML = '<div class="scanbox center"><h3 style="margin-bottom:8px">مسح بطاقة المتبرع</h3>' +
+    '<div id="reader" style="margin:0 auto;max-width:420px;border-radius:16px;overflow:hidden;background:#111;min-height:240px"></div>' +
+    '<div class="mrow" style="justify-content:center"><button class="btn btn-primary" id="again">' + ICON.qr + ' تشغيل الكاميرا / مسح بطاقة أخرى</button>' +
+    '<label class="btn btn-ghost" style="cursor:pointer">التقاط صورة<input type="file" accept="image/*" capture="environment" id="img" hidden></label></div>' +
+    '<p class="small muted mt">وجّه الكاميرا نحو رمز QR في بطاقة المتبرع. وإن تعذّر المسح فاكتب الرقم المرجعي في تبويب «بحث».</p></div><div id="result"></div>';
+  const again = () => { const r = $('#result'); if (r) r.innerHTML = ''; startScan(); };
+  $('#again').onclick = again;
+  $('#img').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const txt = await decodePhoto(f);
+      const t = tokenFrom(txt); if (!t) throw new Error('هذا ليس رمز بطاقة تبرع صالحًا.'); stopScan(); lookup({ token: t });
+    } catch (err) { toast(err && err.message && /[؀-ۿ]/.test(err.message) ? err.message : 'لم أجد رمز QR في الصورة. قرّب الجوال وأعد المحاولة.', 'err'); }
+  };
+  setTimeout(() => { if (T.tab === 'scan' && !$('#result').innerHTML.trim()) startScan(); }, 150);
+}
+function viewScan(v) {
+  if (window.QA_STATIC) { viewScanStatic(v); return; }
+  const sc = T.meta && T.meta.scannerUrl ? T.meta.scannerUrl + (T.meta.scannerUrl.indexOf('?') === -1 ? '?' : '&') + 'app=' + encodeURIComponent(BOOT.appUrl || '') : '';
+  v.innerHTML = '<div class="scanbox center"><h3 style="margin-bottom:4px">مسح بطاقة المتبرع</h3><p class="small muted mb">الكاميرا المباشرة لا تعمل داخل صفحات Google، فاختر إحدى الطرق التالية:</p>' +
+    '<label class="btn btn-primary big btn-block" style="cursor:pointer">' + ICON.qr + ' التقاط صورة رمز QR<input type="file" accept="image/*" capture="environment" id="img" hidden></label>' +
+    '<div class="alert ok mt" style="text-align:right">أو افتح <b>تطبيق الكاميرا</b> في الجوال ووجّهه نحو الرمز، ثم اضغط الرابط الذي يظهر: سيفتح سجل المتبرع هنا تلقائيًا.</div>' +
+    (sc ? '<a class="btn btn-ok btn-block" href="' + esc(sc) + '" target="_blank" rel="noopener">' + ICON.qr + ' فتح واجهة الاستقبال على GitHub</a>' : '') +
+    '<div class="mrow" style="justify-content:center"><button class="btn btn-ghost btn-sm" id="cam">محاولة الكاميرا المباشرة هنا</button></div><div id="reader" style="margin-top:10px"></div>' +
+    '<p class="small muted mt">أو اكتب الرقم المرجعي في تبويب «بحث».</p></div><div id="result"></div>';
+  $('#cam').onclick = startScan;
+  $('#img').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const txt = await decodePhoto(f);
+      const t = tokenFrom(txt); if (!t) throw new Error('هذا ليس رمز بطاقة تبرع صالحًا.'); lookup({ token: t });
+    } catch (err) {
+      const m = err && err.code === 'lib' ? 'تعذر تحميل مكتبة القراءة (تحقق من الإنترنت) — استخدم كاميرا الجوال أو الرقم المرجعي.'
+        : err && err.code === 'none' ? 'لم أجد رمز QR في الصورة. قرّب الجوال حتى يملأ الرمز معظم الصورة وبإضاءة جيدة، أو استخدم كاميرا الجوال/الرقم المرجعي. [' + (err.why || '-') + ']'
+        : (err && err.message && /[؀-ۿ]/.test(err.message) ? err.message : 'تعذر قراءة الرمز من الصورة.');
+      toast(m, 'err');
+    }
+  };
+}
+async function startScan() {
+  try {
+    await loadScript(LIB.scan); stopScan();
+    const sc = new Html5Qrcode('reader'); T.scanner = sc;
+    await sc.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 240, height: 240 } }, txt => {
+      const t = tokenFrom(txt);
+      if (!t) { toast('هذا ليس رمز بطاقة تبرع صالحًا.', 'err'); return; }
+      if (navigator.vibrate) navigator.vibrate(60);
+      stopScan(); lookup({ token: t });
+    }, () => {});
+  } catch (e) {
+    T.scanner = null;
+    const r = $('#reader'); if (r) r.innerHTML = window.QA_STATIC
+      ? '<div class="alert warn" style="margin:10px">تعذر تشغيل الكاميرا. اسمح للمتصفح باستخدام الكاميرا لهذه الصفحة ثم اضغط «تشغيل الكاميرا»، أو استخدم «التقاط صورة».</div>'
+      : '<div class="alert warn">منعت Google الكاميرا داخل هذه الصفحة. استخدم «التقاط صورة رمز QR» أو تطبيق كاميرا الجوال.</div>';
+  }
+}
+
+/* ======================= البحث ======================= */
+function viewSearch(v) {
+  v.innerHTML = '<div class="scanbox"><div class="field"><label for="q">الرقم المرجعي أو الاسم أو آخر أرقام الجوال</label><div class="row"><input class="input grow" id="q" placeholder="مثال: QA26-0001" autocomplete="off"><button class="btn btn-primary" id="go">بحث</button></div></div></div><div id="result"></div>';
+  const go = () => lookup({ q: $('#q').value });
+  $('#go').onclick = go; $('#q').onkeydown = e => { if (e.key === 'Enter') go(); }; $('#q').focus();
+}
+
+/* ======================= القوائم ======================= */
+async function viewList(v, kind) {
+  v.innerHTML = '<div class="loading"><span class="spin"></span><span>جارٍ التحميل…</span></div>';
+  try {
+    const d = await api('recList', { kind }); T.meta = d;
+    if (!d.rows.length) { v.innerHTML = '<div class="empty">لا توجد سجلات في هذه القائمة.</div><div id="result"></div>'; return; }
+    let last = 0, html = '';
+    d.rows.forEach(r => {
+      if (r.slotNo !== last) { last = r.slotNo; html += '<div class="group-h">الموعد ' + r.slotNo + ' • ' + esc(r.slotLabel) + '</div>'; }
+      html += '<div class="item" data-id="' + r.id + '"><div class="grow"><div class="nm">' + esc(r.name) + '</div><div class="meta ltr">' + esc(r.ref) + ' • ' + esc(r.phoneMasked) + '</div></div>' + stBadge(r.state, r.stateLabel) + (r.absent && r.state === 'CONFIRMED' ? '<span class="badge st-NO_SHOW">غائب</span>' : '') + '</div>';
+    });
+    v.innerHTML = html + '<div id="result"></div>';
+    v.onclick = e => { const it = e.target.closest('.item'); if (!it) return; const r = d.rows.find(x => x.id === it.dataset.id); renderResults([r], 'list'); $('#result').scrollIntoView({ behavior: 'smooth' }); };
+  } catch (e) { v.innerHTML = '<div class="card center"><p>' + esc(e.message) + '</p></div>'; }
+}
+
+/* ======================= النتيجة والإجراءات ======================= */
+async function lookup(p) {
+  const out = $('#result') || (() => { show('scan'); return $('#result'); })();
+  out.innerHTML = '<div class="loading"><span class="spin"></span><span>جارٍ التحقق…</span></div>';
+  try {
+    const d = await api('recLookup', p);
+    T.last = { token: p.token || '' };
+    if (!d.rows.length) { out.innerHTML = '<div class="res bad"><h2>لا توجد نتيجة</h2><p class="muted">لا يوجد حجز مطابق في الحملة الحالية.</p></div>'; return; }
+    renderResults(d.rows, d.via, p.token);
+  } catch (e) {
+    out.innerHTML = '<div class="res bad"><h2>' + (e.code === 'not_found' ? 'بطاقة غير صالحة' : 'تعذر التحقق') + '</h2><div class="alert bad">' + esc(e.message) + '</div></div>';
+  }
+}
+function renderResults(rows, via, token) {
+  const out = $('#result'); if (!out) return;
+  out.innerHTML = rows.map(r => cardHtml(r)).join('');
+  rows.forEach(r => bindCard(r, via, token));
+}
+function cardHtml(r) {
+  const arrived = ARRIVED.includes(r.state);
+  let cls = 'res', note = '';
+  if (r.state === 'CANCELLED') { cls += ' bad'; note = '<div class="alert bad">هذه البطاقة ملغاة ولا يُسمح بدخولها.</div>'; }
+  else if (r.state === 'NO_SHOW') { cls += ' warn'; note = '<div class="alert warn">سُجّل هذا الحجز «لم يحضر».</div>'; }
+  else if (arrived) { cls += ' ok'; note = '<div class="alert ok">تم تسجيل الوصول' + (r.arrivedAt ? ' • ' + esc(r.arrivedAt) : '') + '. لا يمكن تسجيله مرة أخرى.</div>'; }
+  else if (r.timing && r.timing !== 'ok' && r.timing !== 'unknown') { cls += ' warn'; note = '<div class="alert warn">تنبيه: ' + esc(r.timingMsg) + '</div>'; }
+  else if (r.timing === 'unknown') { note = '<div class="alert warn">لم يُحدَّد تاريخ الحملة بعد، لذا لا يمكن التحقق من الموعد.</div>'; }
+  return '<div class="' + cls + '" data-card="' + r.id + '"><div class="row"><h2 class="grow">' + esc(r.name) + '</h2>' + stBadge(r.state, r.stateLabel) + '</div>' +
+    '<dl class="kv"><dt>الرقم المرجعي</dt><dd class="ltr">' + esc(r.ref) + '</dd><dt>الجوال</dt><dd class="ltr">' + esc(r.phoneMasked) + '</dd><dt>الموعد</dt><dd>الموعد ' + r.slotNo + ' • ' + esc(r.slotLabel) + '</dd><dt>التاريخ</dt><dd>' + esc(r.dateText || '—') + '</dd></dl>' + note +
+    '<div class="mrow" data-act="' + r.id + '"></div></div>';
+}
+function bindCard(r, via, token) {
+  const box = $('[data-act="' + r.id + '"]'); if (!box) return;
+  const m = T.meta || {};
+  const canArrive = can('checkin'), canMed = can('medical');
+  const arrived = ARRIVED.includes(r.state);
+  const html = [];
+  if (canArrive && r.state === 'CONFIRMED') {
+    html.push('<button class="btn btn-ok big" data-do="arrive">' + ICON.check + ' تأكيد الوصول</button>');
+    html.push('<button class="btn btn-ghost" data-do="absent">لم يحضر</button>');
+  }
+  if (canMed && arrived) MED_STATES.forEach(s => { if (s[0] !== r.state) html.push('<button class="btn ' + s[2] + '" data-do="med" data-s="' + s[0] + '">' + s[1] + '</button>'); });
+  if (!html.length) {
+    const why = r.state === 'CONFIRMED' && !canArrive ? 'حسابك الحالي لا يملك صلاحية تسجيل الوصول. سجّل الدخول بحساب الاستقبال.'
+      : arrived ? (canMed ? '' : 'سُجّل وصول هذا المتبرع مسبقًا، ولا توجد إجراءات أخرى لحساب الاستقبال.')
+      : 'لا توجد إجراءات متاحة لهذه الحالة (' + (r.stateLabel || r.state) + ').';
+    if (why) html.push('<div class="alert warn" style="width:100%">' + esc(why) + '</div>');
+  }
+  box.innerHTML = html.join('');
+  box.onclick = async e => {
+    const b = e.target.closest('[data-do]'); if (!b) return;
+    const act = b.dataset.do;
+    await busy(b, async () => {
+      try {
+        if (act === 'arrive') await doArrive(r, via, token);
+        else if (act === 'absent') { if (!await confirmBox('تسجيل «' + r.name + '» كـ «لم يحضر»؟', 'تأكيد')) return; await api('recAbsent', { id: r.id }); toast('تم التسجيل', 'ok'); afterChange(r.id); }
+        else if (act === 'med') {
+          if (b.dataset.s === 'INELIGIBLE' && !await confirmBox('تأكيد تسجيل الحالة «غير مؤهل وفق قرار الفريق المختص»؟', 'تأكيد', true)) return;
+          const nr = await api('medicalSet', { id: r.id, state: b.dataset.s }); toast('تم تحديث الحالة', 'ok'); replaceCard(nr, via, token);
+        }
+      } catch (err) { showErr(err); }
+    });
+  };
+}
+async function doArrive(r, via, token) {
+  const p = { id: r.id };
+  if (via === 'scan' && token) p.token = token;
+  else if (via === 'ref') p.ref = r.ref;
+  else if (!can('checkin.manual')) {
+    const ref = await askRef(r); if (!ref) return; p.ref = ref;
+  } else if (!await confirmBox('سيُسجَّل الوصول «يدويًا» دون مسح QR وسيظهر ذلك في السجل. متابعة؟', 'تسجيل يدوي')) return;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const nr = await api('recArrive', p);
+      toast('تم تسجيل الوصول', 'ok'); replaceCard(nr, via, token); refreshCounts(); return;
+    } catch (e) {
+      if (e.code === 'ack_required' && !p.ack) { if (await confirmBox(e.message, 'تأكيد الوصول رغم ذلك')) { p.ack = true; continue; } return; }
+      throw e;
+    }
+  }
+}
+function askRef(r) {
+  return new Promise(res => {
+    const ov = openModal('<h3>التحقق من البطاقة</h3><p class="muted">اطلب من المتبرع إظهار الرقم المرجعي في بطاقته واكتبه هنا للتأكد من هويته.</p><div class="field mt"><input class="input ltr" id="rf" placeholder="QA26-0001" autocomplete="off"></div><div class="btns"><button class="btn btn-primary" id="ok">تحقق وسجّل</button><button class="btn btn-ghost" id="x">إلغاء</button></div>', { sticky: true });
+    $('#rf', ov).focus();
+    $('#x', ov).onclick = () => { closeModal(ov); res(''); };
+    $('#ok', ov).onclick = () => { const v = $('#rf', ov).value.trim(); if (v.toLowerCase() !== String(r.ref).toLowerCase()) { toast('الرقم المرجعي غير مطابق.', 'err'); return; } closeModal(ov); res(v); };
+  });
+}
+function replaceCard(nr, via, token) {
+  const el = $('[data-card="' + nr.id + '"]'); if (!el) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = cardHtml(nr); el.replaceWith(tmp.firstChild);
+  bindCard(nr, via, token); refreshCounts();
+}
+async function afterChange(id) {
+  refreshCounts();
+  const el = $('[data-card="' + id + '"]'); if (el) { try { const d = await api('recLookup', { q: el.querySelector('.ltr').textContent }); if (d.rows[0]) replaceCard(d.rows[0], 'ref'); } catch (e) { /* */ } }
+}
+
+/* ======================= البدء ======================= */
+(async function start() {
+  if (window.QA_STATIC && !window.QA_API) { viewLogin(''); return; }
+  loadBrand();
+  if (T.token) {
+    try {
+      T.user = await rpc('me', {}, T.token); if (!ALLOWED.includes(T.user.role)) throw new Error('role');
+      if (T.user.mustChange) { viewLogin(''); forcePassword(T.token, () => { T.user.mustChange = false; enter(); }, () => logout(false)); return; }
+      enter(); return;
+    }
+    catch (e) { T.token = ''; try { localStorage.removeItem('qa_rtok'); } catch (x) { /* */ } }
+  }
+  viewLogin('');
+})();
+</script>
+</body>
+</html>
