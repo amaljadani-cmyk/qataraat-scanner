@@ -618,20 +618,50 @@ function viewScan(v) {
     }
   };
 }
+function camReason(e) {
+  const n = String((e && (e.name || e.message)) || e || '');
+  if (/NotAllowed|Permission|denied/i.test(n)) return 'تم منع إذن الكاميرا لهذه الصفحة. اضغط أيقونة القفل بجانب عنوان الصفحة ← «الكاميرا» ← «السماح»، ثم حدّث الصفحة.';
+  if (/NotFound|DevicesNotFound|no camera/i.test(n)) return 'لم يُعثر على كاميرا في هذا الجهاز.';
+  if (/NotReadable|TrackStart|in use/i.test(n)) return 'الكاميرا مستخدمة في تطبيق آخر. أغلقه (مثل Zoom أو Teams أو Camera) ثم أعد المحاولة.';
+  if (/Overconstrained/i.test(n)) return 'تعذّر اختيار الكاميرا المطلوبة.';
+  if (/مكتبة|library/i.test(n)) return 'تعذر تحميل مكتبة المسح. تأكد من الاتصال بالإنترنت وأعد تحميل الصفحة.';
+  if (/secure|https/i.test(n)) return 'الكاميرا تحتاج اتصالًا آمنًا (https).';
+  return 'سبب غير معروف: ' + n.slice(0, 80);
+}
 async function startScan() {
+  const onOk = txt => {
+    const t = tokenFrom(txt);
+    if (!t) { toast('هذا ليس رمز بطاقة تبرع صالحًا.', 'err'); return; }
+    if (navigator.vibrate) navigator.vibrate(60);
+    stopScan(); lookup({ token: t });
+  };
+  const cfg = { fps: 10, qrbox: { width: 240, height: 240 } };
+  let lastErr = null;
   try {
-    await loadScript(LIB.scan); stopScan();
-    const sc = new Html5Qrcode('reader'); T.scanner = sc;
-    await sc.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 240, height: 240 } }, txt => {
-      const t = tokenFrom(txt);
-      if (!t) { toast('هذا ليس رمز بطاقة تبرع صالحًا.', 'err'); return; }
-      if (navigator.vibrate) navigator.vibrate(60);
-      stopScan(); lookup({ token: t });
-    }, () => {});
+    try { await loadScript(LIB.scan); } catch (e) { throw new Error('تعذر تحميل مكتبة المسح'); }
+    if (typeof Html5Qrcode === 'undefined') throw new Error('تعذر تحميل مكتبة المسح');
+    stopScan();
+    const tries = [{ facingMode: 'environment' }, { facingMode: 'user' }];
+    let started = false;
+    for (let i = 0; i < tries.length && !started; i++) {
+      const sc = new Html5Qrcode('reader'); T.scanner = sc;
+      try { await sc.start(tries[i], cfg, onOk, () => {}); started = true; }
+      catch (e) { lastErr = e; T.scanner = null; try { sc.clear(); } catch (x) { /* */ } if (/NotAllowed|Permission|denied/i.test(String((e && e.name) || e))) break; }
+    }
+    if (!started) {
+      try {
+        const cams = await Html5Qrcode.getCameras();
+        if (cams && cams.length) {
+          const sc = new Html5Qrcode('reader'); T.scanner = sc;
+          await sc.start(cams[cams.length - 1].id, cfg, onOk, () => {}); started = true;
+        }
+      } catch (e) { lastErr = e; T.scanner = null; }
+    }
+    if (!started) throw lastErr || new Error('unknown');
   } catch (e) {
     T.scanner = null;
     const r = $('#reader'); if (r) r.innerHTML = window.QA_STATIC
-      ? '<div class="alert warn" style="margin:10px">تعذر تشغيل الكاميرا. اسمح للمتصفح باستخدام الكاميرا لهذه الصفحة ثم اضغط «تشغيل الكاميرا»، أو استخدم «التقاط صورة».</div>'
+      ? '<div class="alert warn" style="margin:10px;text-align:right"><b>تعذر تشغيل الكاميرا.</b><br>' + esc(camReason(e)) + '<br><span class="small">يمكنك استخدام «التقاط صورة» أو البحث بالرقم المرجعي.</span></div>'
       : '<div class="alert warn">منعت Google الكاميرا داخل هذه الصفحة. استخدم «التقاط صورة رمز QR» أو تطبيق كاميرا الجوال.</div>';
   }
 }
